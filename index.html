@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Panic Button</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="card-header">
+          <h1>Emergency Panic Button</h1>
+          <p class="subtitle">
+            Press the button below to quickly access help and share your location.
+          </p>
+        </header>
+
+        <section class="button-section">
+          <button id="panicButton" class="panic-button" aria-label="Trigger emergency panic button">
+            HELP
+          </button>
+          <p class="hint">Only press in real emergencies.</p>
+        </section>
+
+        <section class="status-section" aria-live="polite">
+          <p id="statusMessage" class="status-message">
+            Location is not yet shared.
+          </p>
+          <div id="locationInfo" class="location-info hidden">
+            <div class="coord">
+              <span class="label">Latitude:</span>
+              <span id="latValue" class="value">—</span>
+            </div>
+            <div class="coord">
+              <span class="label">Longitude:</span>
+              <span id="lngValue" class="value">—</span>
+            </div>
+            <button id="copyLocation" class="secondary-button">
+              Copy GPS to clipboard
+            </button>
+          </div>
+        </section>
+
+        <section class="map-section">
+          <h2>Your Location on Map</h2>
+          <p class="subtitle">
+            A rough location based on your device's GPS. Zoom or drag to adjust your view.
+          </p>
+          <div
+            id="map"
+            class="map hidden"
+            aria-label="Map showing your current location"
+          ></div>
+        </section>
+
+        <section class="contacts-section">
+          <h2>Your Emergency Contacts</h2>
+          <p class="subtitle">
+            Add trusted people to call in an emergency. These will appear after you press the panic button.
+          </p>
+          <form id="contactForm" class="contact-form">
+            <div class="field-group">
+              <label for="contactName">Name</label>
+              <input
+                type="text"
+                id="contactName"
+                name="contactName"
+                placeholder="e.g. Mom"
+                autocomplete="name"
+              />
+            </div>
+            <div class="field-group">
+              <label for="contactNumber">Phone number</label>
+              <input
+                type="tel"
+                id="contactNumber"
+                name="contactNumber"
+                placeholder="e.g. +1 555 123 4567"
+                autocomplete="tel"
+              />
+            </div>
+            <button type="submit" class="secondary-button contact-add-button">
+              Add contact
+            </button>
+          </form>
+
+          <div id="contactListWrapper" class="contacts-list-wrapper hidden">
+            <div id="contactList" class="actions-grid contacts-grid"></div>
+            <p class="disclaimer">
+              Custom contacts are stored only in this browser and can be edited by you at any time.
+            </p>
+          </div>
+        </section>
+
+        <section id="emergencyActions" class="actions-section hidden">
+          <h2>Call Emergency Services</h2>
+          <p class="subtitle">
+            Tap a number to start a call. Numbers may vary by country.
+          </p>
+          <div class="actions-grid">
+            <a class="action-pill primary" href="tel:112">112 &mdash; General Emergency</a>
+            <a class="action-pill" href="tel:911">911 &mdash; Emergency (US/Canada)</a>
+            <a class="action-pill" href="tel:999">999 &mdash; Emergency (UK)</a>
+            <a class="action-pill" href="tel:100">100 &mdash; Police (many regions)</a>
+            <a class="action-pill" href="tel:101">101 &mdash; Non‑emergency (where supported)</a>
+          </div>
+          <p class="disclaimer">
+            This tool does not automatically contact emergency services. You must place the call yourself.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+
